@@ -868,11 +868,24 @@ x
   display:block;
 }
 
-.hero-slider img{
-  width:100%;
-  display:block;
-  border-radius:18px;
+
+.hero-slider img,
+.hero-slider video {
+  width: 100%;
+  display: block;
+  border-radius: 18px;
 }
+
+.hero-slider video {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.slider-dots .dot {
+  cursor: pointer;
+}
+
 
 .slider-prev,
 .slider-next{
@@ -1695,6 +1708,7 @@ nav .lang-dropdown .lang-option:hover{
 </div>
 
   </div>
+
 <div class="hero-slider">
 
   <div class="slide active">
@@ -1709,6 +1723,17 @@ nav .lang-dropdown .lang-option:hover{
     <img src="cell.ban.png" alt="Réparation smartphones et tablettes">
   </div>
 
+  <!-- Nouvelle bannière iPhone -->
+  <div class="slide">
+    <video
+      src="banniere-iphone-hitek-v2.mp4"
+      muted
+      playsinline
+      preload="none"
+      aria-label="Protection et personnalisation iPhone">
+    </video>
+  </div>
+
   <button class="slider-prev" aria-label="Image précédente">‹</button>
   <button class="slider-next" aria-label="Image suivante">›</button>
 
@@ -1716,9 +1741,11 @@ nav .lang-dropdown .lang-option:hover{
     <span class="dot active"></span>
     <span class="dot"></span>
     <span class="dot"></span>
+    <span class="dot"></span>
   </div>
 
 </div>
+
 </section>
 
 
@@ -2032,6 +2059,7 @@ const supabaseClient = supabase.createClient(
 );
 </script>
 <script>
+
 const slides = document.querySelectorAll('.hero-slider .slide');
 const dots = document.querySelectorAll('.slider-dots .dot');
 const prev = document.querySelector('.slider-prev');
@@ -2041,44 +2069,69 @@ let currentSlide = 0;
 let sliderTimer;
 
 function showSlide(index) {
-  slides[currentSlide].classList.remove('active');
-  dots[currentSlide].classList.remove('active');
+  clearTimeout(sliderTimer);
+
+  slides.forEach(slide => {
+    slide.classList.remove('active');
+
+    const video = slide.querySelector('video');
+
+    if (video) {
+      video.pause();
+      video.currentTime = 0;
+    }
+  });
+
+  dots.forEach(dot => dot.classList.remove('active'));
 
   currentSlide = (index + slides.length) % slides.length;
 
   slides[currentSlide].classList.add('active');
   dots[currentSlide].classList.add('active');
-}
 
-function startSlider() {
-  sliderTimer = setInterval(() => {
-    showSlide(currentSlide + 1);
-  }, 5000);
-}
+  const video = slides[currentSlide].querySelector('video');
 
-function resetSlider() {
-  clearInterval(sliderTimer);
-  startSlider();
+  if (video) {
+    video.muted = true;
+    video.currentTime = 0;
+
+    video.onended = () => {
+      showSlide(currentSlide + 1);
+    };
+
+    video.onerror = () => {
+      showSlide(currentSlide + 1);
+    };
+
+    video.play().catch(() => {
+      sliderTimer = setTimeout(() => {
+        showSlide(currentSlide + 1);
+      }, 5000);
+    });
+
+  } else {
+    sliderTimer = setTimeout(() => {
+      showSlide(currentSlide + 1);
+    }, 5000);
+  }
 }
 
 next.addEventListener('click', () => {
   showSlide(currentSlide + 1);
-  resetSlider();
 });
 
 prev.addEventListener('click', () => {
   showSlide(currentSlide - 1);
-  resetSlider();
 });
 
 dots.forEach((dot, index) => {
   dot.addEventListener('click', () => {
     showSlide(index);
-    resetSlider();
   });
 });
 
-startSlider();
+showSlide(0);
+
  
 // Inventaire unique du catalogue InfoTeck
 const appareilsEnVente = [
