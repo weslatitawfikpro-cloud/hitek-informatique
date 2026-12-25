@@ -1,0 +1,2 @@
+Maquette autonome HiTek Informatique. Ouvrir index.html dans le navigateur. Conserver les fichiers et le dossier assets au même niveau. Toutes les offres, prix et demandes sont simulés. Aucun renseignement n’est transmis. Pour publier, utiliser un dépôt ou un dossier indépendant. Les illustrations sont générées pour le portfolio.
+V2 : design modernisé, cartes enrichies et FAQ interactive. Version originale conservée séparément.
