@@ -1519,7 +1519,19 @@ nav .lang-dropdown .lang-option:hover{
 }
 
 </style>
+<style>
+@media (min-width: 1350px) {
+  #choix-rendezvous .services {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 
+@media (min-width: 769px) and (max-width: 1349px) {
+  #choix-rendezvous .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+</style>
 </head>
 
 <body>
@@ -1852,7 +1864,33 @@ nav .lang-dropdown .lang-option:hover{
 
 </div>
   </div>
+<div class="card">
 
+  <img src="creation-web.png"
+       alt="Création de sites web"
+       class="service-image">
+
+  <h3>Création de sites web</h3>
+
+  <p>
+    Sites vitrines, catalogues en ligne,
+    design moderne et référencement web.
+  </p>
+
+  <div class="service-actions">
+
+    <a href="portfolio/index.html#contact">
+      Demander un devis
+    </a>
+
+    <a class="details-link"
+       href="portfolio/index.html">
+      Voir les maquettes
+    </a>
+
+  </div>
+
+</div>
 </section>
   <section id="services">
 
