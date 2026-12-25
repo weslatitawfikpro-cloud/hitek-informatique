@@ -14,4 +14,11 @@
 <section class="contact" id="contact"><div class="wrap"><div><h2 data-fr="Parlons de votre projet." data-en="Let’s discuss your project.">Parlons de votre projet.</h2><p data-fr="Demandez une proposition personnalisée pour votre entreprise." data-en="Request a tailored proposal for your business.">Demandez une proposition personnalisée pour votre entreprise.</p></div><a id="quote" class="btn" href="mailto:hitek.informatique26@gmail.com?subject=Demande%20de%20devis%20-%20Creation%20web" data-fr="Demander un devis" data-en="Request a quote">Demander un devis</a></div></section>
 </main><footer class="wrap">© HiTek Informatique · <a href="../index.html" data-fr="Retour au site principal" data-en="Back to the main website">Retour au site principal</a></footer>
 <script>const langButton=document.getElementById('language');function apply(lang){lang=lang==='en'?'en':'fr';document.documentElement.lang=lang;document.querySelectorAll('[data-en][data-fr]').forEach(el=>el.textContent=el.dataset[lang]);langButton.textContent=lang==='fr'?'EN':'FR';langButton.setAttribute('aria-label',lang==='fr'?'English':'Français');document.getElementById('quote').href='mailto:hitek.informatique26@gmail.com?subject='+encodeURIComponent(lang==='en'?'Website design quote request':'Demande de devis - Création web');try{localStorage.setItem('hitek-language',lang)}catch{}}let lang='fr';try{lang=localStorage.getItem('hitek-language')||'fr'}catch{}apply(lang);langButton.onclick=()=>apply(document.documentElement.lang==='fr'?'en':'fr');</script>
+<script>
+document.querySelectorAll('#portfolio .project a[href]')
+  .forEach(link => {
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  });
+</script>
 </body></html>
