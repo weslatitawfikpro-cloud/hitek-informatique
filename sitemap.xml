@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <url>
     <loc>https://hitekinformatique.ca/</loc>
   </url>
+
   <url>
     <loc>https://hitekinformatique.ca/catalogue.html</loc>
   </url>
+
+  <url>
+    <loc>https://hitekinformatique.ca/cybersecurite.html</loc>
+  </url>
+
+  <url>
+    <loc>https://hitekinformatique.ca/soutien-distance.html</loc>
+  </url>
+
+  <url>
+    <loc>https://hitekinformatique.ca/portfolio/index.html</loc>
+  </url>
+
 </urlset>
