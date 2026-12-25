@@ -1,0 +1,13 @@
+let language='en',selected='azure';
+const $=id=>document.getElementById(id);
+const projects={
+azure:{title:'Azure Residences',image:'assets/property-2.jpg',en:'A fictional urban residential development concept. Explore potential one-, two- and three-bedroom layouts and a shared lounge and landscaped outdoor area.',ar:'تصور افتراضي لمشروع سكني حضري يضم خيارات من غرفة إلى ثلاث غرف نوم وصالة مشتركة ومساحات خارجية.',units:[1,2,3]},
+palm:{title:'Palm Garden Villas',image:'assets/property-5.jpg',en:'A fictional villa community concept, with three-, four- and five-bedroom layouts, private outdoor living and generous social spaces.',ar:'تصور افتراضي لمجتمع فلل يضم خيارات من ثلاث إلى خمس غرف نوم ومساحات خارجية خاصة ومساحات اجتماعية واسعة.',units:[3,4,5]}};
+function units(){let old=$('unit').value;$('unit').replaceChildren(...projects[$('project').value].units.map(n=>{const o=document.createElement('option');o.value=String(n);o.textContent=language==='ar'?n+' غرف نوم':n+' bedroom'+(n===1?'':'s');return o}));if([...$('unit').options].some(o=>o.value===old))$('unit').value=old}
+function detail(){const p=projects[selected];$('detail-title').textContent=p.title;$('detail-image').src=p.image;$('detail-image').alt=p.title;$('detail-description').textContent=p[language]}
+function translate(){document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en][data-ar]').forEach(e=>e.textContent=e.dataset[language]);$('language').textContent=language==='en'?'العربية':'English';$('language').setAttribute('aria-label',language==='en'?'Arabic':'English');units();detail();$('status').textContent=''}
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('[data-category]').forEach(c=>c.hidden=b.dataset.filter!=='all'&&c.dataset.category!==b.dataset.filter)});
+document.querySelectorAll('[data-project]').forEach(b=>b.onclick=()=>{selected=b.dataset.project;detail();$('detail').showModal()});
+$('close').onclick=()=>$('detail').close();$('detail-cta').onclick=()=>{$('project').value=selected;units();$('detail').close()};
+$('project').onchange=units;$('language').onclick=()=>{language=language==='en'?'ar':'en';translate()};
+$('interest-form').onsubmit=e=>{e.preventDefault();$('status').textContent=language==='en'?'Demo enquiry prepared for '+projects[$('project').value].title+' — '+$('unit').value+' bedrooms. No information has been sent.':'تم إعداد استفسار تجريبي لمشروع '+projects[$('project').value].title+' · '+$('unit').value+' غرف نوم. لم يتم إرسال أي معلومات.'};translate();
