@@ -1546,6 +1546,28 @@ nav .lang-dropdown .lang-option:hover{
     padding-top: 15px;
 }
 </style>
+<style>
+#choix-rendezvous .services > .card.qr-feature {
+  grid-column: 1 / -1;
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr);
+  gap: 28px;
+  align-items: center;
+  padding: 22px;
+  border: 1px solid #e4d6ff;
+  background: #faf7ff;
+}
+#choix-rendezvous .services > .card.qr-feature > img.service-image {
+  width: 100%; height: auto; aspect-ratio: 16 / 9;
+  object-fit: cover; margin: 0; border-radius: 12px;
+}
+#choix-rendezvous .qr-feature-copy h3 { font-size: clamp(24px,3vw,34px); margin: 0 0 12px; }
+#choix-rendezvous .qr-feature-copy p { max-width: 520px; margin: 0; }
+@media(max-width: 768px) {
+ #choix-rendezvous .services > .card.qr-feature { grid-template-columns: 1fr; gap: 18px; padding: 16px; }
+}
+</style>
 </head>
 
 <body>
@@ -1560,6 +1582,7 @@ nav .lang-dropdown .lang-option:hover{
  <nav id="mobile-nav">
    <a href="#accueil" data-i18n="nav-home">Accueil</a>
 <a href="#services" data-i18n="nav-services">Services</a>
+<a href="qr/" data-i18n="nav-qr">QR &amp; NFC</a>
 <a href="#contact" data-i18n="nav-contact">Contact</a>
 
     <!-- ===== ACTIONS HITEK ===== -->
@@ -1907,6 +1930,18 @@ nav .lang-dropdown .lang-option:hover{
   </div>
 
 </div>
+<div class="card qr-feature">
+  <img src="qr/assets/hero.webp" alt="Exemples de supports QR et NFC personnalisés" class="service-image" loading="lazy">
+  <div class="qr-feature-copy">
+    <h3 data-i18n="choose-qr-title">QR &amp; NFC personnalisés</h3>
+    <p data-i18n="choose-qr-desc">Plaques en bois, plexiglas et métal, cartes NFC, autocollants, menus numériques et médailles pour animaux. Des supports personnalisés pour votre commerce ou vos besoins personnels.</p>
+    <div class="service-actions">
+      <a href="qr/" data-i18n="choose-qr-view">Découvrir les produits</a>
+      <a class="details-link" href="qr/#demo" data-i18n="choose-qr-demo">Voir la démonstration</a>
+    </div>
+  </div>
+</div>
+  </div>
 </section>
   <section id="services">
 
@@ -2367,6 +2402,7 @@ const translations = {
   fr: {
     "nav-home": "Accueil",
     "nav-services": "Services",
+    "nav-qr": "QR &amp; NFC",
     "nav-contact": "Contact",
     "book-appointment": "Prendre rendez-vous",
 
@@ -2440,12 +2476,17 @@ const translations = {
 "choose-cyber-desc": "Audit de sécurité, sensibilisation des employés, analyse des risques et suivi des mesures de protection pour votre entreprise.",
 "choose-cyber-book": "Demander une évaluation",
 
+"choose-qr-title": "QR &amp; NFC personnalisés",
+"choose-qr-desc": "Plaques en bois, plexiglas et métal, cartes NFC, autocollants, menus numériques et médailles pour animaux. Des supports personnalisés pour votre commerce ou vos besoins personnels.",
+"choose-qr-view": "Découvrir les produits",
+"choose-qr-demo": "Voir la démonstration",
 "choose-more-details": "Plus de détails",
   },
 
   en: {
     "nav-home": "Home",
     "nav-services": "Services",
+    "nav-qr": "QR &amp; NFC",
     "nav-contact": "Contact",
     "book-appointment": "Book an appointment",
 
@@ -2527,6 +2568,10 @@ const translations = {
 "choose-cyber-desc": "Security audits, employee awareness training, risk assessments and monitoring of security measures for your business.",
 "choose-cyber-book": "Request an Assessment",
 
+"choose-qr-title": "Custom QR &amp; NFC",
+"choose-qr-desc": "Wood, acrylic and metal signs, NFC cards, stickers, digital menus and pet ID tags. Customized products for businesses and individuals.",
+"choose-qr-view": "Explore products",
+"choose-qr-demo": "See the demo",
 "choose-more-details": "More Details",
   }
 };
