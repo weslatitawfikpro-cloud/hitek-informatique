@@ -1547,25 +1547,68 @@ nav .lang-dropdown .lang-option:hover{
 }
 </style>
 <style>
+/* HiTek QR : une présentation pleine largeur, plus compacte et responsive. */
+#choix-rendezvous {
+  padding-bottom: clamp(24px, 3vw, 42px);
+}
 #choix-rendezvous .services > .card.qr-feature {
   grid-column: 1 / -1;
   max-width: none;
   display: grid;
-  grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr);
-  gap: 28px;
+  grid-template-columns: minmax(0, 640px) minmax(0, 650px);
+  justify-content: center;
+  gap: clamp(20px, 3vw, 40px);
   align-items: center;
-  padding: 22px;
+  padding: clamp(16px, 2vw, 28px);
   border: 1px solid #e4d6ff;
   background: #faf7ff;
 }
 #choix-rendezvous .services > .card.qr-feature > img.service-image {
-  width: 100%; height: auto; aspect-ratio: 16 / 9;
-  object-fit: cover; margin: 0; border-radius: 12px;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  margin: 0;
+  border-radius: 12px;
+  transform: none;
 }
-#choix-rendezvous .qr-feature-copy h3 { font-size: clamp(24px,3vw,34px); margin: 0 0 12px; }
-#choix-rendezvous .qr-feature-copy p { max-width: 520px; margin: 0; }
-@media(max-width: 768px) {
- #choix-rendezvous .services > .card.qr-feature { grid-template-columns: 1fr; gap: 18px; padding: 16px; }
+#choix-rendezvous .qr-feature-copy {
+  min-width: 0;
+}
+#choix-rendezvous .qr-feature-copy h3 {
+  font-size: clamp(26px, 2.4vw, 38px);
+  line-height: 1.2;
+  margin: 0 0 14px;
+  text-wrap: balance;
+}
+#choix-rendezvous .qr-feature-copy p {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0;
+}
+#choix-rendezvous .services .card.qr-feature .service-actions {
+  padding-top: 20px;
+  gap: 12px;
+}
+#choix-rendezvous .card.qr-feature .service-actions a {
+  font-size: 15px;
+  min-height: 48px;
+  padding: 12px 20px !important;
+  text-align: center;
+}
+@media (max-width: 850px) {
+  #choix-rendezvous .services > .card.qr-feature {
+    grid-template-columns: minmax(0, 640px);
+    gap: 20px;
+    padding: 16px;
+  }
+}
+@media (max-width: 480px) {
+  #choix-rendezvous .card.qr-feature .service-actions a {
+    width: 100%;
+  }
 }
 </style>
 </head>
